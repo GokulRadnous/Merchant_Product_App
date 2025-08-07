@@ -1,5 +1,6 @@
 package org.jsp.MerchantProductApp.dto;
 
+import javax.persistence.CascadeType;
 import javax.persistence.Entity;
 import javax.persistence.GeneratedValue;
 import javax.persistence.GenerationType;
@@ -20,7 +21,7 @@ public class Product {
 	private double cost;
 
 	@JoinColumn
-	@ManyToOne
+	@ManyToOne(cascade = CascadeType.ALL)
 	private Merchant merchant;
 
 	

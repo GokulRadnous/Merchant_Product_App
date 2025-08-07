@@ -24,28 +24,34 @@ public class MerchantDao {
 	public Merchant updateMerchant(Merchant m) {
 		EntityTransaction tran = man.getTransaction();
 		tran.begin();
-		man.merge(m);
-		tran.commit();
-		return m;
+		Merchant mdb = man.find(Merchant.class, m.getId());
+		if (mdb != null) {
+			mdb.setName(m.getName());
+			mdb.setPhone(m.getPhone());
+			mdb.setGst_num(m.getGst_num());
+			mdb.setEmail(m.getEmail());
+			mdb.setPassword(m.getPassword());
+			tran.commit();
+			return mdb;
+		} else {
+			return null;
+		}
 	}
 
 	public Merchant findMerchantById(int id) {
 		Merchant merchant = man.find(Merchant.class, id);
 		if (merchant != null) {
-		    return merchant;
+			return merchant;
 		} else {
-		    return null;
+			return null;
 		}
 
 	}
 
 	public Merchant verifyMerchantByEmailAndPassword(String email, String password) {
 		try {
-			return man.createQuery(
-					"SELECT m FROM Merchant m WHERE m.email = ?1 AND m.password = ?2", Merchant.class)
-				.setParameter(1, email)
-				.setParameter(2, password)
-				.getSingleResult();
+			return man.createQuery("SELECT m FROM Merchant m WHERE m.email = ?1 AND m.password = ?2", Merchant.class)
+					.setParameter(1, email).setParameter(2, password).getSingleResult();
 		} catch (NoResultException e) {
 			return null;
 		}
@@ -53,11 +59,8 @@ public class MerchantDao {
 
 	public Merchant verifyMerchantByPhoneAndPassword(long phone, String password) {
 		try {
-			return man.createQuery(
-					"SELECT m FROM Merchant m WHERE m.phone = ?1 AND m.password = ?2", Merchant.class)
-				.setParameter(1, phone)
-				.setParameter(2, password)
-				.getSingleResult();
+			return man.createQuery("SELECT m FROM Merchant m WHERE m.phone = ?1 AND m.password = ?2", Merchant.class)
+					.setParameter(1, phone).setParameter(2, password).getSingleResult();
 		} catch (NoResultException e) {
 			return null;
 		}
